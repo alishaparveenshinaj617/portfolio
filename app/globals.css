@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Theme — Warm Architectural Alabaster & Deep Emerald */
+  --color-bg: 250 249 246;
+  --color-surface: 255 255 255;
+  --color-surface-elevated: 244 242 237;
+  --color-border: 229 226 220;
+  --color-border-strong: 206 201 192;
+  --color-fg: 24 24 27;
+  --color-fg-muted: 82 82 91;
+  --color-fg-subtle: 113 113 122;
+  --color-accent: 13 92 70;
+  --color-accent-hover: 9 71 54;
+  --color-accent-fg: 255 255 255;
+  --color-accent-soft: 233 245 239;
+}
+
+.dark {
+  /* Dark Theme — Deep Obsidian Slate & Luminous Sage-Emerald */
+  --color-bg: 12 14 16;
+  --color-surface: 20 23 26;
+  --color-surface-elevated: 28 32 37;
+  --color-border: 38 43 49;
+  --color-border-strong: 58 65 74;
+  --color-fg: 244 244 245;
+  --color-fg-muted: 161 161 170;
+  --color-fg-subtle: 113 113 122;
+  --color-accent: 52 211 153;
+  --color-accent-hover: 110 231 183;
+  --color-accent-fg: 9 18 14;
+  --color-accent-soft: 16 42 33;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: rgb(var(--color-bg));
+    color: rgb(var(--color-fg));
+    transition: background-color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 250ms cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgb(var(--color-accent-soft));
+    color: rgb(var(--color-accent));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-accent));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Subtle architectural grid background utility */
+.bg-architectural-grid {
+  background-image: linear-gradient(
+      to right,
+      rgb(var(--color-border) / 0.45) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgb(var(--color-border) / 0.45) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+}
+
+/* Section & element reveal transitions */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
